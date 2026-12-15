@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'">
+<title>GoPro USB</title>
+<link rel="stylesheet" href="/style.css">
+<body>
+<main>
+  <section class="stage" aria-label="Aperçu">
+    <div class="topline">
+      <div class="brand"><img src="/camera.png" alt=""><strong>GoPro USB</strong></div>
+      <div class="state"><i id="dot"></i><span id="status" role="status"></span></div>
+      <button id="refresh" class="quiet"></button>
+    </div>
+    <div class="viewport" id="viewport">
+      <canvas id="frame" width="1280" height="720" hidden aria-label="Flux vidéo GoPro"></canvas>
+      <div id="placeholder">
+        <img src="/camera.png" alt="">
+        <p id="empty"></p>
+        <div class="row"><button id="retry" hidden></button><button id="demo"></button></div>
+      </div>
+      <div id="working" hidden><i></i><span></span></div>
+      <div class="seg floating" id="view" hidden></div>
+    </div>
+    <div class="flow" id="flow">
+      <div class="end"><small id="from-title"></small><b id="from">—</b></div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="end result"><small id="to-title"></small><b id="to">—</b><span id="how"></span></div>
+    </div>
+    <p id="notice" role="alert" hidden></p>
+    <div class="footer"><span id="virtual"></span><span id="metrics"></span></div>
+  </section>
+
+  <aside aria-label="Réglages">
+    <div class="tabs seg" id="tabs" role="tablist"></div>
+
+    <div class="page" data-page="video">
+      <div class="card" id="ffmpeg-card" hidden><b id="ffmpeg-title"></b><p id="ffmpeg-text"></p><button id="ffmpeg-install" class="primary"></button></div>
+      <label class="field" id="camera-field"><span data-t="camera"></span><select id="camera"></select></label>
+      <div class="field"><span data-t="resolution"></span><div class="tiles three" id="resolution"></div></div>
+      <div class="field"><span data-t="smoothness"></span><div class="tiles four" id="fps"></div></div>
+      <p class="hint"><i class="spark"></i><span data-t="legend"></span></p>
+      <div class="field"><span data-t="lens"></span><div class="tiles two" id="lens"></div></div>
+      <label class="switch"><span><b data-t="graphics"></b><small id="graphics-note"></small></span><input id="graphics" type="checkbox"><i></i></label>
+    </div>
+
+    <div class="page" data-page="image" hidden>
+      <div id="filters"></div>
+      <label class="switch"><b data-t="mirror"></b><input id="mirror" type="checkbox"><i></i></label>
+      <label class="switch"><b data-t="flip"></b><input id="flip" type="checkbox"><i></i></label>
+      <button id="reset" data-t="reset"></button>
+    </div>
+
+    <div class="page" data-page="app" hidden>
+      <div class="card"><b id="version"></b><p id="update-text"></p><button id="update"></button></div>
+      <label class="switch" id="autostart-row"><b data-t="autostart"></b><input id="autostart" type="checkbox"><i></i></label>
+      <button id="install-camera" hidden data-t="windows_camera"></button>
+      <label class="field"><span data-t="language"></span><select id="lang"></select></label>
+      <label class="field"><span data-t="decoder"></span><select id="gpu"></select></label>
+      <form id="address" class="field"><span data-t="address"></span><div class="row"><input id="ip" autocomplete="off" placeholder="172.x.x.51"><button>OK</button></div></form>
+      <button id="recheck" data-t="recheck"></button>
+      <button id="demo-off" hidden></button>
+    </div>
+  </aside>
+</main>
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
+  <div><img src="/camera.png" alt=""><h1 id="welcome-title">Choisis ta langue<small>Choose your language</small></h1><div class="tiles two" id="languages"></div></div>
+</div>
+<script src="/interface.js"></script>
+</body>
+</html>
