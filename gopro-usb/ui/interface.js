@@ -62,6 +62,7 @@ const TEXT = {
   u_current: ["Tu as la dernière version.", "You have the latest version.", "Tienes la última versión.", "最新バージョンです。", "У вас последняя версия.", "Du hast die neueste Version."],
   u_ready: ["Nouvelle version prête : ", "New version ready: ", "Nueva versión lista: ", "新しいバージョン：", "Готова новая версия: ", "Neue Version bereit: "],
   u_check: ["Vérifier maintenant", "Check now", "Comprobar ahora", "今すぐ確認", "Проверить сейчас", "Jetzt prüfen"],
+  u_now: ["Mettre à jour", "Update", "Actualizar", "更新する", "Обновить", "Aktualisieren"],
   u_install: ["Installer et redémarrer", "Install and restart", "Instalar y reiniciar", "インストールして再起動", "Установить и перезапустить", "Installieren und neu starten"]
 };
 let lang = 0;
@@ -137,6 +138,7 @@ $("recheck").onclick = () => send("recheck_modes");
 $("install-camera").onclick = () => send("install_camera");
 $("ffmpeg-install").onclick = () => send("install_ffmpeg");
 $("update").onclick = () => send(last?.update.state === "ready" ? "install_update" : "check_update");
+$("update-now").onclick = () => send("install_update");
 $("address").onsubmit = event => {
   event.preventDefault();
   const ip = $("ip").value.trim();
@@ -230,6 +232,8 @@ function draw(state) {
   $("update").textContent = t(update.state === "ready" ? "u_install" : "u_check");
   $("update").disabled = update.state === "checking";
   $("update").className = update.state === "ready" ? "primary" : "";
+  $("update-now").hidden = !state.installed || update.state !== "ready";
+  $("update-now").textContent = `${t("u_now")} · ${update.version}`;
   $("autostart-row").hidden = !state.installed;
   $("autostart").checked = state.autostart;
   $("install-camera").hidden = state.modern_installed;

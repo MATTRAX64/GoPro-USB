@@ -2,7 +2,8 @@
 //!  - L'application regarde la dernière version publiée au démarrage, puis toutes les 6 heures.
 //!  - Elle télécharge « GoPro-USB-Setup.exe » et vérifie l'empreinte SHA-256 donnée par GitHub
 //!    et le numéro de version écrit dans le programme.
-//!  - Trouvée au démarrage et caméra libre : installée tout de suite. Sinon : un bouton dans l'application.
+//!  - Trouvée juste après le démarrage, ou caméra libre : installée tout de suite (3 secondes de coupure).
+//!    Plus tard, jamais pendant que la caméra sert : un bouton apparaît en haut de la fenêtre.
 //!
 //! Pour publier : changer `version` dans Cargo.toml, compiler, puis créer sur GitHub la version du même
 //! numéro (v1.3.0) avec « GoPro-USB-Setup.exe » dedans. Si les numéros ne vont pas ensemble, rien n'est installé.
@@ -165,6 +166,8 @@ pub fn start(context: egui::Context, busy: Arc<AtomicBool>, window_hidden: fn() 
                 continue;
             }
             let early = started.elapsed() < Duration::from_secs(300);
+            // La caméra démarre avec l'application : l'attendre libre voudrait dire ne jamais se mettre à jour.
+            let just_started = started.elapsed() < Duration::from_secs(30);
             next = Instant::now() + Duration::from_secs(6 * 3600);
             set("checking", "");
             context.request_repaint();
@@ -172,7 +175,7 @@ pub fn start(context: egui::Context, busy: Arc<AtomicBool>, window_hidden: fn() 
                 Ok(Some(version)) => {
                     let version = show(version);
                     set("ready", &version);
-                    if early && !busy.load(Ordering::Relaxed) && !already_tried(&version) {
+                    if !already_tried(&version) && (just_started || !busy.load(Ordering::Relaxed)) {
                         let _ = install(window_hidden());
                     }
                 }
